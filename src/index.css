@@ -1,0 +1,212 @@
+/* ── Google Fonts are loaded in index.html ── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ─────────────────────────────────────────────────── */
+
+:root {
+  --color-white: #FFFFFF;
+  --color-offwhite: #F8F8F8;
+  --color-border: #ECECEC;
+  --color-black: #111111;
+  --color-muted: #777777;
+  --color-gold: #C8A96A;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --transition-base: 300ms var(--ease-luxury);
+  --transition-slow: 700ms var(--ease-luxury);
+}
+
+/* ── Reset & Base ────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── Selection ───────────────────────────────────────────────────────────────── */
+
+::selection {
+  background-color: rgba(200, 169, 106, 0.25);
+  color: var(--color-black);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 106, 0.4);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 106, 0.7);
+}
+
+/* ── Typography ───────────────────────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+p,
+span,
+a,
+button,
+input,
+textarea,
+label {
+  font-family: var(--font-body);
+}
+
+/* ── Image Protection ─────────────────────────────────────────────────────────── */
+
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+/* Re-enable pointer events for clickable images */
+a img,
+button img,
+.pswp-image-link img {
+  pointer-events: auto;
+}
+
+/* ── Focus Styles (Accessibility) ─────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Smooth Anchor Scrolling ──────────────────────────────────────────────────── */
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ── PhotoSwipe Overrides ─────────────────────────────────────────────────────── */
+
+.pswp {
+  --pswp-bg: rgba(10, 10, 10, 0.97);
+  --pswp-placeholder-bg: #1a1a1a;
+  --pswp-root-z-index: 999999;
+  --pswp-icon-color: rgba(255, 255, 255, 0.75);
+  --pswp-icon-color-secondary: rgba(255, 255, 255, 0.3);
+  --pswp-error-text-color: rgba(255, 255, 255, 0.5);
+}
+
+.pswp__top-bar {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+}
+
+.pswp__bottom-bar {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+}
+
+/* Hide filename in PhotoSwipe */
+.pswp__caption__center {
+  display: none;
+}
+
+/* Hide download button */
+.pswp__button--download {
+  display: none !important;
+}
+
+/* Prevent right-click in lightbox */
+.pswp img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* ── Masonry Column Fix ────────────────────────────────────────────────────────── */
+
+.columns-1>*,
+.columns-2>*,
+.columns-3>*,
+.columns-4>*,
+.columns-5>* {
+  break-inside: avoid;
+}
+
+/* ── Utility Classes ──────────────────────────────────────────────────────────── */
+
+.ease-luxury {
+  transition-timing-function: var(--ease-luxury);
+}
+
+/* ── Video native controls ───────────────────────────────────────────────────── */
+
+video::-webkit-media-controls-download-button,
+video::-webkit-media-controls-enclosure {
+  display: none;
+}
+
+/* ── Animations (additional) ─────────────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      var(--color-border) 25%,
+      var(--color-offwhite) 50%,
+      var(--color-border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
